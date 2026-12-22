@@ -51,7 +51,14 @@
         <div id="editor-container" class="hidden">
           <div class="editor-toolbar">
             <span id="current-path"></span>
-            <button id="btn-save" disabled>Save</button>
+            <div class="editor-toolbar-actions">
+              <div class="zoom-controls">
+                <button id="btn-zoom-out" class="toolbar-btn zoom-btn" title="Zoom Out" disabled>−</button>
+                <button id="btn-zoom-reset" class="zoom-level" title="Reset Zoom" disabled>100%</button>
+                <button id="btn-zoom-in" class="toolbar-btn zoom-btn" title="Zoom In" disabled>+</button>
+              </div>
+              <button id="btn-save" disabled>Save</button>
+            </div>
           </div>
           <div id="editor-content"></div>
         </div>
