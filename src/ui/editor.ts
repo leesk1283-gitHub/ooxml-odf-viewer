@@ -220,10 +220,6 @@ export class Editor extends BaseEditor {
         this.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => {
             this.save();
         });
-
-        // Move focus into the editor so Ctrl/Cmd+F opens Monaco's find widget
-        // instead of the browser's page search
-        this.editor.focus();
     }
 
     private loadImageFile(data: Blob) {

@@ -276,9 +276,6 @@ export class DiffEditor extends BaseEditor {
 
         // Initialize diff navigation
         this.initializeDiffNavigation();
-
-        // Move focus into the editor so Ctrl/Cmd+F opens Monaco's find widget
-        rightEditor.focus();
     }
 
     /**
