@@ -88,6 +88,10 @@ export class Mode extends BaseMode {
         }
     }
 
+    openFind(): boolean {
+        return this.editor.openFind();
+    }
+
     async downloadFile() {
         if (!this.currentFileName) return;
         try {

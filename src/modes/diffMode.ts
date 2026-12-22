@@ -75,6 +75,10 @@ export class DiffMode extends BaseMode {
         );
     }
 
+    openFind(): boolean {
+        return this.diffEditor.openFind();
+    }
+
     handleDelete(node: MergedZipNode) {
         const itemType = node.isDir ? '폴더' : '파일';
         let message = `"${node.name}" ${itemType}을(를) 삭제하시겠습니까?`;
