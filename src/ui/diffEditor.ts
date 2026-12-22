@@ -276,6 +276,23 @@ export class DiffEditor extends BaseEditor {
 
         // Initialize diff navigation
         this.initializeDiffNavigation();
+
+        // Move focus into the editor so Ctrl/Cmd+F opens Monaco's find widget
+        rightEditor.focus();
+    }
+
+    /**
+     * Open Monaco's find widget in the modified (right) editor.
+     * Returns false when no diff is open.
+     */
+    openFind(): boolean {
+        if (!this.diffEditor) return false;
+        const target = this.diffEditor.getOriginalEditor().hasTextFocus()
+            ? this.diffEditor.getOriginalEditor()
+            : this.diffEditor.getModifiedEditor();
+        target.focus();
+        target.getAction('actions.find')?.run();
+        return true;
     }
 
     private initializeDiffNavigation() {

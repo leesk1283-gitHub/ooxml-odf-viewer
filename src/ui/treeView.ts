@@ -16,7 +16,10 @@ export class TreeView {
         this.container = container;
         this.isDiffMode = isDiffMode;
         this.container.tabIndex = 0;
-        this.container.addEventListener('keydown', (e) => this.handleKeyDown(e));
+        // Assign (not addEventListener) so a TreeView created for a newly opened file
+        // replaces the previous one's handler on the shared #file-tree container.
+        // Otherwise handlers accumulate and each arrow key moves several rows.
+        this.container.onkeydown = (e) => this.handleKeyDown(e);
     }
 
     /**
