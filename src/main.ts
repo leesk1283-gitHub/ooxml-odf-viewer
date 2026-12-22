@@ -15,6 +15,18 @@ const dropZone = document.getElementById('drop-zone')!;
 const sidebar = document.getElementById('sidebar')!;
 const resizer = document.getElementById('resizer')!;
 
+// Ctrl/Cmd+F while the file tree (sidebar) has focus:
+// open the editor's find widget instead of the browser's page search
+document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'f') return;
+    if (!sidebar.contains(document.activeElement)) return;
+
+    const opened = mode?.openFind() ?? diffMode?.openFind() ?? false;
+    if (opened) {
+        e.preventDefault();
+    }
+}, true);
+
 // File Handling
 async function enterSingleMode(file: File) {
     cleanupCurrentMode();

@@ -262,6 +262,62 @@ main {
     background-color: var(--accent-hover);
 }
 
+.editor-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.toolbar-btn {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+    background-color: #4b5563;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.zoom-controls .zoom-btn {
+    border-radius: 0;
+    width: 28px;
+    padding: 4px 0;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.zoom-controls .zoom-level {
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 0;
+    padding: 4px 6px;
+    min-width: 50px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.zoom-controls .zoom-level:hover:not(:disabled) {
+    color: var(--text-primary);
+}
+
+.zoom-controls button:disabled {
+    background-color: transparent;
+    opacity: 0.5;
+}
+
 #editor-content {
     flex: 1;
     overflow: hidden;
@@ -617,4 +673,9 @@ img.preview-image {
 
 .cm-changedLine {
     background-color: rgba(255, 255, 85, 0.15) !important;
+}
+.preview-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
 }
